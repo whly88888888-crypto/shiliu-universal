@@ -2,9 +2,11 @@
 
 在视频画面上选择画质和保存位置。支持 MP4、HLS 分片视频和下载进度管理。
 
-**[下载拾流 2.2.0 安装包（ZIP）](https://github.com/whly88888888-crypto/shiliu-universal/releases/download/v2.2.0/shiliu-2.2.0.zip)**　·　[查看版本说明](https://github.com/whly88888888-crypto/shiliu-universal/releases/tag/v2.2.0)
+**[下载拾流 2.2.1 安装包（ZIP）](https://github.com/whly88888888-crypto/shiliu-universal/releases/download/v2.2.1/shiliu-2.2.1.zip)**　·　[查看版本说明](https://github.com/whly88888888-crypto/shiliu-universal/releases/tag/v2.2.1)
 
 [Windows 安装](#windows)　·　[Mac 安装](#mac)　·　[第一次下载](#first)　·　[文件夹显示为空](#empty)
+
+**2.2.1 更新**　修复部分网站的内嵌封面无法显示、扩展管理页反复记录安全策略错误的问题。遇到 1×1 像素占位图时，优先保留可用的视频画面。
 
 ## 安装时选哪个文件夹？
 
@@ -32,7 +34,7 @@
 2. 把「拾流插件」整个文件夹移到「文档」等固定位置。打开它，确认能看到 `manifest.json`。如果只看到一个同名文件夹，再打开一层。
 3. 在 Chrome 地址栏输入 `chrome://extensions`，用 Edge 就输入 `edge://extensions`，按回车。
 4. 打开「开发者模式」，点「加载已解压的扩展程序」或「加载解压缩的扩展」（Load unpacked）。
-5. 进入第 2 步确认过的文件夹，点 **选择文件夹**。扩展列表中出现 **拾流 · 视频下载助手 2.2.0** 并且开关已打开，就可以[下载第一个视频](#first)。
+5. 进入第 2 步确认过的文件夹，点 **选择文件夹**。扩展列表中出现 **拾流 · 视频下载助手 2.2.1** 并且开关已打开，就可以[下载第一个视频](#first)。
 
 <a id="mac"></a>
 
@@ -42,7 +44,7 @@
 2. 把「拾流插件」整个文件夹移到「文稿」等固定位置。打开它，确认能直接看到 `manifest.json`。
 3. 打开 Chrome 或 Edge，按 **⌘ + L** 选中地址栏。Chrome 输入 `chrome://extensions`，Edge 输入 `edge://extensions`，按回车。
 4. 打开「开发者模式」，点「加载已解压的扩展程序」或「加载解压缩的扩展」（Load unpacked）。
-5. 选中第 2 步的文件夹，点 **选择** 或 **打开**。确认扩展列表里已启用 **拾流 · 视频下载助手 2.2.0**。
+5. 选中第 2 步的文件夹，点 **选择** 或 **打开**。确认扩展列表里已启用 **拾流 · 视频下载助手 2.2.1**。
 
 <a id="first"></a>
 

@@ -16,11 +16,30 @@ function resize(source,w,h,limit){
   const value=canvas.toDataURL('image/jpeg',.82)
   return safeThumbnail(value)?value:''
 }
+async function posterThumbnail(blob,signal){
+  if(signal.aborted)return ''
+  const bitmap=await createImageBitmap(blob)
+  try{
+    // Never replace a usable video frame with a tracking pixel or spacer.
+    if(signal.aborted||bitmap.width<=1||bitmap.height<=1)return ''
+    return resize(bitmap,bitmap.width,bitmap.height,480)
+  }finally{bitmap.close()}
+}
 async function posterImage(poster,source,privateTab,signal){
-  if(!poster)return ''
-  const local=/^data:image\/(?:jpeg|png|webp|avif);base64,/i.test(poster)&&poster.length<800000
-  const send=local?fetch:sessionFetch({source,url:poster,privateTab})
-  const response=await send(local?poster:mediaUrl(poster,source),{
+  if(!poster||signal.aborted)return ''
+  // Inline raster posters are already in memory. Do not fetch data: URLs.
+  if(/^data:/i.test(poster)){
+    if(poster.length>=800000)return ''
+    const header=/^data:(image\/(?:jpeg|png|webp|avif));base64,/i.exec(poster)
+    if(!header)return ''
+    const binary=atob(poster.slice(header[0].length))
+    if(!binary.length)return ''
+    const bytes=new Uint8Array(binary.length)
+    for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i)
+    return posterThumbnail(new Blob([bytes],{type:header[1]}),signal)
+  }
+  const send=sessionFetch({source,url:poster,privateTab})
+  const response=await send(mediaUrl(poster,source),{
     credentials:'omit',signal:AbortSignal.any([signal,AbortSignal.timeout(2500)]),redirect:'error',cache:'no-store'})
   const reader=response.body?.getReader()
   const type=response.headers.get('content-type')||''
@@ -38,8 +57,7 @@ async function posterImage(poster,source,privateTab,signal){
       if(size>4*1024*1024)return ''
       chunks.push(value)
     }
-    const bitmap=await createImageBitmap(new Blob(chunks,{type}))
-    try{return resize(bitmap,bitmap.width,bitmap.height,480)}finally{bitmap.close()}
+    return await posterThumbnail(new Blob(chunks,{type}),signal)
   }finally{await reader.cancel().catch(()=>{})}
 }
 // Executed only in the isolated world. Do not capture page content outside

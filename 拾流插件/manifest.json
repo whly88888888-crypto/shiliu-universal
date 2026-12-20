@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "拾流 · 视频下载助手",
   "short_name": "拾流",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "minimum_chrome_version": "116",
   "description": "从播放器打开拾流，选择画质、保存位置并管理下载。支持网页视频、HLS、录制和可选的 本机音视频合并助手。",
   "action": {
