@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>拾流 · 视频任务</title>
+  <link rel="stylesheet" href="common.css"><link rel="stylesheet" href="task.css">
+  <script type="module" src="task.js"></script>
+</head>
+<body>
+<header class="row between">
+  <div class="brand"><img src="icons/48.png" alt="">拾流<span>视频下载助手</span></div>
+  <button id="source" class="outline" data-icon="source" hidden>回到原网页</button>
+</header>
+<main>
+  <div class="heading row"><span id="kind">视频任务</span><span id="encryption" hidden>标准 HLS AES-128</span><span id="host" class="ellipsis"></span></div>
+  <h1 id="title">正在读取任务…</h1>
+  <p id="file" class="ellipsis muted"></p>
+  <section class="panel">
+    <div id="signal">
+      <div class="row between">
+        <div class="row"><span class="signal"></span><h2 id="state" role="status">正在准备</h2></div>
+        <span id="amount" class="num">0 B</span>
+      </div>
+      <progress id="progress" max="1" value="0" aria-label="下载进度"></progress>
+      <div class="row between meta num">
+        <span id="detail"></span>
+        <span id="speed" aria-label="接收速度" hidden>0 B/s</span>
+        <span id="elapsed"></span>
+      </div>
+    </div>
+    <div id="body">
+      <div id="options" class="row" hidden>
+        <label id="qualityBox" hidden>画质<select id="quality" aria-label="画质"></select></label>
+        <label id="parallelBox" hidden>并发请求<select id="parallel" aria-label="并发请求"><option value="1">1 路</option><option value="2">2 路</option><option value="3" selected>3 路</option></select></label>
+        <label id="speedBox" hidden>播放倍速<select id="rate" aria-label="播放倍速"><option value="1">1 ×</option><option value="1.5">1.5 ×</option><option value="2">2 ×</option><option value="3">3 ×</option><option value="4">4 ×</option><option value="5">5 ×</option></select></label>
+      </div>
+      <p id="message" role="status">请保持任务页打开。</p>
+      <div id="actions" class="row">
+        <button id="pause" class="primary" hidden>暂停</button>
+        <button id="finish" class="outline" hidden>保存已下载部分</button>
+        <button id="retry" class="primary" hidden>重新开始</button>
+        <button id="cancel" hidden>取消</button>
+      </div>
+      <div id="parts" hidden></div>
+      <div id="result" hidden>
+        <div class="row saveRow">
+          <label><input type="text" id="filename" maxlength="80" aria-label="保存文件名" autocomplete="off"><span id="suffix"></span></label>
+          <a id="save" class="button primary" data-icon="save" download>保存视频</a>
+        </div>
+        <details id="check">
+          <summary>预览下载结果</summary>
+          <video id="preview" controls playsinline preload="none"></video>
+          <p id="playError" hidden>浏览器无法预览此文件，可保存后用本地播放器打开。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <p id="note">视频在浏览器中处理。请在关闭任务页前保存文件。</p>
+</main>
+<dialog id="confirm">
+  <h2 id="question"></h2><p id="warning"></p>
+  <form method="dialog" class="row">
+    <button value="no" autofocus>返回</button><button id="yes" class="primary" value="yes">确认</button>
+  </form>
+</dialog>
+</body></html>

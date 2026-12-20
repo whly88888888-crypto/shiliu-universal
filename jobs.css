@@ -1,0 +1,43 @@
+.job{
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"name label" "bar bar" "details details" "actions actions";
+  gap:7px 10px;padding:16px 0
+}
+.job+.job{border-top:1px solid var(--line)}
+.jobName{grid-area:name;min-width:0;color:var(--ink);font-weight:600;line-height:1.5}
+.jobLabel{grid-area:label;justify-self:end;color:var(--accent);font-size:13px;gap:6px;font-weight:550}
+.jobPercent{font-weight:670}
+.jobPercent:empty,.jobDetail:empty,.jobControls:empty{display:none}
+.jobDetail{grid-area:details;color:#506963;overflow-wrap:anywhere;font-size:12.5px;line-height:1.5}
+.jobControls{grid-area:actions;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.jobControls button{font-size:12.5px;border-radius:7px;padding:5px 10px;white-space:nowrap;min-height:30px}
+.jobControls .ico,#clearEnded .ico{width:16px;height:16px}
+.jobControls .cancel,.jobControls .dismiss{color:#536964}
+.jobControls .dismiss{padding:5px}
+.jobControls .cancel:hover,.jobControls .dismiss:hover{color:var(--red);background:#fff0eb}
+.job[data-state=error] :is(.jobLabel,.jobDetail){color:#b3351a}
+.job[data-state=paused] .jobLabel{color:#965014}
+.job:is([data-state=queued],[data-state=cancelled]) .jobLabel{color:var(--muted)}
+.job progress{
+  grid-area:bar;appearance:none;width:100%;display:block;border:0;height:6px;border-radius:6px;
+  overflow:hidden;background:#e7f0ec
+}
+.job progress::-webkit-progress-bar{background:#e7f0ec}
+.job progress::-webkit-progress-value{background:#138469;border-radius:6px;transition:width .25s}
+.job[data-state=paused] progress::-webkit-progress-value{background:#c68948}
+.job progress:indeterminate::-webkit-progress-bar{
+  background:linear-gradient(90deg,#e3f0eb 15%,#74c4ae 50%,#e3f0eb 85%) 0 0 / 220% 100%;
+  animation:move 1.65s linear infinite
+}
+.job[data-state=paused] progress:indeterminate::-webkit-progress-bar{background:#f4e6d3;animation:none}
+@keyframes move{from{background-position:110% 0}to{background-position:-110% 0}}
+@media(prefers-reduced-motion:reduce){
+  .job progress:indeterminate::-webkit-progress-bar{animation:none}
+  .job progress::-webkit-progress-value{transition:none}
+}
+#toast{position:fixed;z-index:5;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;color:#fff;background:#193c37;padding:7px 13px;border-radius:8px;font-size:13px;box-shadow:0 2px 12px #041a1933;pointer-events:none}
+.jobNumber{grid-area:number;align-self:center;min-width:19px;font-weight:600;color:#52736a}
+.job[data-pending=true] .jobLabel{color:#795c2d}
+.job[data-pending=true] progress::-webkit-progress-value{background:#9cb8b0}
+#saveAlert{display:flex;align-items:center;gap:8px;justify-content:space-between;color:#963520;background:#fff3eb;border-bottom:1px solid #f4d8c9;padding:8px 16px;font-size:13px;overflow-wrap:anywhere;flex:none}
+#saveAlert button{padding:4px;flex:none}

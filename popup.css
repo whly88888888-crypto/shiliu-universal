@@ -1,0 +1,131 @@
+body{width:480px;max-width:100%;overflow-y:auto;background:#fff;font-size:13px}
+header{position:sticky;top:0;z-index:2;background:#fff;padding:12px 17px;border-bottom:1px solid var(--line)}
+#filter{margin-right:-5px;font-weight:500;padding:6px 7px;color:#43645e}
+#filter[aria-expanded=true]{background:var(--wash)}
+#settings{background:#f6faf9;padding:12px 18px;border-bottom:1px solid var(--line)}
+#settings p{margin-top:7px}
+#minimum{width:85px;padding:5px 8px}
+#concurrency{padding:5px 7px}
+label[for=concurrency]{margin-left:auto}
+#filterForm button{margin-left:5px;padding:5px 15px}
+main{position:relative}
+.bar{padding:14px 18px 6px}
+h1,h2{font-size:15px;font-weight:620}
+#count{display:inline-block;font-size:12px;min-width:21px;text-align:center;background:#e6f4ee;color:var(--accent);border-radius:6px;margin-left:3px;padding:1px 5px}
+#domain{max-width:255px;direction:rtl;text-align:left}
+#items,#jobs{position:relative;overflow:auto;padding:0 15px;scrollbar-width:thin;overscroll-behavior:contain}
+#items{max-height:286px}
+body:has(#jobSection:not([hidden])) #items{max-height:192px}
+#items:empty{display:none}
+.item{padding:13px 3px;display:grid;grid-template-columns:38px minmax(0,1fr) 30px 68px;gap:8px;align-items:center}
+.item+.item,.job+.job{border-top:1px solid #e9efec}
+.play{background:var(--wash);color:var(--accent);border-radius:12px;width:37px;height:41px}
+.play:hover{background:#d9efe7}
+.play svg{fill:#167962;stroke-width:1}
+.info{min-width:0;cursor:pointer}
+.title{width:100%;padding:0;display:block;text-align:left;color:var(--ink);font-size:14px;font-weight:580;line-height:1.43;margin-bottom:4px;direction:ltr;overflow-wrap:anywhere;border-radius:3px}
+.title:hover{color:var(--accent);background:transparent;text-decoration:underline;text-underline-offset:3px}
+.title:disabled,.title:disabled:hover{opacity:1;text-decoration:none;color:var(--ink)}
+.title .tail{white-space:nowrap}
+.info:has(.title:disabled){cursor:default}
+.detail{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;font-size:12px;color:var(--muted);line-height:1.45}
+.detail>*{white-space:nowrap}
+.size{color:#344f49;font-weight:500}
+.size[data-wait]{color:var(--muted);font-weight:400}
+.format{font-weight:700;color:#196d60;font-size:11px;letter-spacing:.03em}
+.quality{max-width:110px;border-color:#dce9e4;color:#3e6358;font-size:12px;padding:1px 2px 1px 4px;line-height:1.2;border-radius:5px;background:#f6faf9}
+.copy{padding:6px;color:#476961}
+.download{font-size:13px;padding:7px 0}
+.download:disabled{opacity:1;color:#436b62;background:var(--wash)}
+#empty{text-align:center;padding:17px 26px 26px}
+#empty>div{display:flex;justify-content:center;margin:0 auto 10px;align-items:center;width:56px;height:49px;border-radius:16px;background:#edf7f3;color:#348772}
+#empty svg{width:29px;height:29px}
+#help{color:var(--muted);line-height:1.7;margin-top:5px}
+#manager{font-size:13px;gap:5px;padding:6px 9px}
+#managerCount{background:var(--accent);color:white;line-height:18px;font-size:11px;min-width:18px;border-radius:9px;padding:0 5px}
+.inlineStatus{font-size:12px;color:var(--accent);margin-top:3px;font-weight:520}
+#jobSection{border-bottom:1px solid var(--line);background:#f6faf8}
+#jobSection .bar{padding:4px 16px 2px;gap:7px;min-height:30px}
+#jobTitle{font-size:14px;white-space:nowrap}
+#jobSummary{margin-right:auto;line-height:1.35}
+#jobs{max-height:296px;overflow-anchor:none}
+#jobNav{gap:1px}
+#jobNav button,#foldJobs{padding:3px;font-weight:500;white-space:nowrap;font-size:12px;color:var(--accent)}
+#jobNav svg{height:15px;width:15px}
+#jobsPrev svg{transform:rotate(-90deg)}
+#jobsNext svg{transform:rotate(90deg)}
+#jobsRange{font-size:11px;white-space:nowrap;letter-spacing:-.1px}
+#jobs:focus-visible{outline:2px solid #31ab8b;outline-offset:-2px}
+.job{
+  padding:4px 2px 5px;grid-template-columns:auto minmax(0,1fr) auto auto;
+  grid-template-areas:"number name label actions" ". bar bar bar" ". details details details";gap:2px 7px
+}
+.job:is([data-state=done],[data-state=cancelled],[data-state=queued],[data-state=error]){
+  grid-template-areas:"number name label actions" ". details details actions"
+}
+.jobName{font-size:13px;font-weight:580}
+.jobNumber{font-size:11px}
+.jobLabel,.jobDetail{font-size:12px;line-height:1.4}
+.jobControls{gap:3px;flex-wrap:nowrap}
+.jobControls button{font-size:12px;padding:2px 6px;min-height:22px;line-height:1.4}
+.jobControls .cancel,.jobControls .dismiss{padding:3px 5px}
+.job progress{height:4px}
+body:has(#jobs:not([hidden]) .job:nth-child(4)) header{padding-block:8px}
+body:has(#jobs:not([hidden]) .job:nth-child(4)) #items{max-height:151px}
+body:has(#jobs:not([hidden]) .job:nth-child(4)) .item .inlineStatus{line-height:1.25}
+body:has(#jobs:not([hidden]) .job:nth-child(4)) .item{padding-top:7px;padding-bottom:7px}
+body:has(#jobs:not([hidden]) .job:nth-child(4)) .bar:not(#jobSection .bar){padding-top:8px}
+body:has(#jobs:not([hidden]) .job:nth-child(4)) #recordMode{padding:6px 11px}
+body:has(#jobs:not([hidden]) .job:nth-child(4)) footer{display:none}
+body.panel{width:100%;min-height:100dvh;display:flex;flex-direction:column}
+body.panel main{flex:1}
+body.panel #items{max-height:max(195px,calc(100dvh - 214px))}
+body.panel:has(#jobSection:not([hidden])) #items{max-height:max(180px,calc(100dvh - 256px - var(--list-height,0px)))}
+body.panel #empty{padding-top:clamp(20px,10vh,80px)}
+@media(max-width:450px){
+  header{padding-inline:12px}
+  .brand span,#recordMode .muted{display:none}
+  #jobSection .bar{flex-wrap:wrap}
+  #filterForm{flex-wrap:wrap}
+  #items,#jobs{padding-inline:10px}
+  .item{grid-template-columns:34px minmax(0,1fr) 28px 62px;gap:5px}
+  .job{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"number name label" ". bar bar" ". details actions"}
+  .job:is([data-state=done],[data-state=cancelled],[data-state=queued],[data-state=error]){grid-template-areas:"number name label" ". details actions"}
+}
+#recordSection{background:#f5f9f7;margin:9px 16px 0;border:1px solid var(--line);border-radius:12px}
+#recordMode{width:100%;padding:12px 13px;gap:9px;font-size:14px}
+#recordMode .muted{margin-left:auto;font-weight:400}
+#recordMode[aria-expanded=true] .ico{transform:rotate(90deg)}
+#recording{padding:0 14px 13px}
+#recording p{font-size:12px;color:#4d6962;margin:10px 0 6px}
+#recording button{width:100%;background:white}
+#recording #buffer{background:var(--accent);color:white}
+footer{text-align:center;padding:12px;color:#687b76;font-size:11.5px}
+#preview{margin:0 16px 12px;border-radius:12px;overflow:hidden;background:#102624;color:white}
+#preview .row{padding:2px 6px 2px 12px;font-size:12px}
+#player{display:block;width:100%;height:228px;background:black}
+#previewText:not(:empty){padding:8px 12px;font-size:12px}
+body.playing #items,body.playing #empty,body.playing main .bar{display:none}
+body.playing #preview{margin-top:14px}
+#platform{margin:6px 17px 10px;padding:12px 14px;border:1px solid #cde7dc;border-radius:13px;background:linear-gradient(110deg,#eff9f4,#f8fbfa)}
+#platformSite{color:var(--accent);font-size:12px}
+#platformRefresh{font-size:12px;padding:3px 8px}
+#platformTitle{font-size:15px;font-weight:600;margin:5px 0}
+#fastLine{margin:9px 0 4px;padding-bottom:11px;border-bottom:1px solid #cde7dc}
+#fastLine select{padding:6px 8px;background-color:white}
+#fastQuality{font-weight:600;max-width:158px}
+#fastControls{margin-top:9px;color:var(--accent);font-size:12px}
+#fastControls select{padding:4px 7px;color:var(--ink)}
+#fastDownload{min-width:97px}
+#watchLine{margin:9px 0 4px}
+#watchLine p{margin:8px 0 5px;color:#476961;font-size:12px;line-height:1.55}
+#watchDuration{font-weight:550;color:var(--accent)}
+#watchLine:not([hidden])+#platformOptions{border-top:1px solid #cde7dc;padding-top:10px}
+#platformOptions{margin-top:10px;flex-wrap:wrap}
+#platformQuality{padding:6px 8px;max-width:158px}
+#platformInfo{margin-right:auto}
+#platformStatus{font-size:12px;line-height:1.6;color:#476961}
+#platformStatus:not(:empty){margin:6px 0}
+#platformOptions button,#platform>div:last-child button{font-size:13px}
+.floatPref{margin:10px 0 2px;font-size:12px}
+.floatPref input{accent-color:var(--accent);margin:0}

@@ -1,0 +1,47 @@
+body{height:100dvh;display:flex;flex-direction:column;background:#fff}
+header{flex:none;box-shadow:0 1px var(--line);position:relative;z-index:1}
+.heading{padding:16px 23px 10px}
+h1{font-size:21px;letter-spacing:.01em;font-weight:680}
+#clearEnded{font-size:13px;color:#4c615d;margin-right:-9px;padding:6px 9px}
+.summary{margin:0 23px 12px;min-height:22px;color:#45655d;font-size:13px;font-variant-numeric:tabular-nums}
+#speed{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-size:14px}
+#speed .ico{width:16px;height:16px}
+nav{display:flex;gap:18px;overflow:auto;padding:0 23px;scrollbar-width:thin}
+nav button{padding:9px 0 11px;gap:4px;white-space:nowrap;color:#506863;border-bottom:2px solid transparent;
+  font-size:13px;border-radius:0;line-height:1.5}
+nav b{font-weight:500;font-size:12px;color:#68817b;font-variant-numeric:tabular-nums}
+nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:650}
+nav button[aria-pressed=true] b{color:inherit;font-weight:inherit}
+nav button:hover{background:transparent;color:#004839}
+nav button:focus-visible{outline-offset:-2px}
+main{overflow:auto;flex:1;padding:0 23px;min-height:0;scrollbar-width:thin}
+.job[data-state=done] .jobDetail{color:var(--accent)}
+#empty{height:100%;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#empty>div{background:#eaf6f1;color:var(--accent);margin-bottom:15px;padding:14px;line-height:0;border-radius:18px}
+#empty .ico{width:28px;height:28px}
+#emptyTitle{font-size:16px;margin:0 0 7px}
+#emptyHelp,footer{font-size:12.5px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:11px 14px;background:#f6faf8;text-align:center}
+@media(max-width:490px){
+  .heading{padding:14px 14px 10px}
+  h1{font-size:18px}
+  .summary{margin:0 14px 6px}
+  main,nav{padding:0 14px}
+  nav{gap:14px}
+}
+.job{grid-template-columns:auto minmax(0,1fr) auto auto;
+  grid-template-areas:"number name label actions" ". bar bar bar" ". details details details";
+  gap:5px 10px;padding:9px 0}
+.jobNumber{font-size:12px}
+.job:is([data-state=done],[data-state=error],[data-state=cancelled],[data-state=queued]){
+  grid-template-areas:"number name label actions" ". details details actions"
+}
+.jobControls{gap:4px}
+.jobControls button{padding:4px 7px;min-height:27px}
+.jobName{font-size:14px}
+@media(max-width:560px){
+  .job,.job:is([data-state=done],[data-state=error],[data-state=cancelled],[data-state=queued]){
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"number name label" ". bar bar" ". details details" ". actions actions";
+  }
+}

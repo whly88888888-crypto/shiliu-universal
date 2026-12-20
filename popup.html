@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾流 · 本页视频</title><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="jobs.css"><link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="selector.css">
+<script type="module" src="popup.js"></script></head>
+<body class="popup">
+<datalist id="folderHints"></datalist>
+<template id="directoryTemplate">
+  <div class="directoryLine">
+    <div class="directoryRow">
+      <strong>保存到</strong>
+      <div class="directoryInput">
+        <span class="directoryEmpty">首次使用请先选择</span>
+        <select class="directoryList" aria-label="最近使用的文件夹" hidden></select>
+        <button type="button" class="grantDirectory" hidden>重新授权</button>
+        <button type="button" class="chooseDirectory">选择文件夹</button>
+      </div>
+    </div>
+    <p class="directoryError" role="alert" hidden></p>
+  </div>
+</template>
+<template id="saveTemplate">
+  <fieldset class="saveFields">
+    <div class="row between nameHeading"><strong>文件名</strong><button type="button" class="restoreName">恢复原名</button></div>
+    <div class="nameInput"><input type="text" class="fileName" aria-label="文件名" autocomplete="off" spellcheck="false" placeholder="输入文件名"><span class="fileType"></span></div>
+    <p class="nameError" role="alert" hidden></p>
+  </fieldset>
+</template>
+<header class="row between">
+  <div class="brand"><img src="icons/48.png" alt="">拾流<span></span></div>
+  <div class="row tools">
+  <button id="manager" class="soft" data-icon="save" title="打开拾流下载管理">下载管理<b id="managerCount" hidden></b></button>
+  <button id="filter" data-icon="tune" aria-expanded="false" aria-controls="settings" title="筛选与设置">设置</button></div>
+</header>
+<div id="settings" hidden>
+  <form id="filterForm" class="row">
+    <label for="minimum">隐藏小于</label><input type="number" step="1" id="minimum" min="0" max="1048576" required>KB 的视频
+    <label for="concurrency">分片</label>
+    <select id="concurrency"><option value="1">1 路</option><option value="2">2 路</option><option value="3" selected>3 路</option></select>
+    <button class="soft" type="submit">应用</button>
+  </form>
+  <label class="row floatPref"><input id="playerButton" type="checkbox" checked> 在每个网页视频右上角显示「拾流下载」</label>
+  <label class="row savePref">默认保存方式<select id="saveMode" aria-label="默认保存方式"><option value="directory">指定文件夹保存</option><option value="chrome">浏览器自动保存</option><option value="ask">浏览器另存为</option><option value="picker">直接写入文件</option></select></label>
+
+  <p class="muted">记住最近 5 个文件夹，默认使用上次选择。首次授权会在后台打开下载管理页，临时授权时请保留该页。浏览器自动保存会加入浏览器记录。另存为和直接写入文件仍需手动确认。大小填 0 显示全部。</p>
+</div>
+<div id="saveAlert" role="alert" hidden><span id="saveAlertText"></span><button type="button" id="dismissAlert" data-icon="close" aria-label="关闭提示"></button></div>
+<section id="jobSection" aria-labelledby="jobTitle" hidden>
+  <div class="bar row between"><h2 id="jobTitle">下载进度</h2><span class="muted num" id="jobSummary"></span>
+    <div id="jobNav" class="row" hidden>
+      <button type="button" id="jobsPrev" data-icon="arrow" aria-label="向上查看任务"></button>
+      <span id="jobsRange" class="num"></span>
+      <button type="button" id="jobsNext" data-icon="arrow" aria-label="向下查看任务"></button>
+    </div>
+    <button type="button" id="foldJobs" aria-controls="jobs" aria-expanded="true">收起</button></div>
+  <div id="jobs" tabindex="0" aria-label="下载任务，按添加顺序显示"></div>
+</section>
+<main>
+  <div class="saveFields" id="sharedSave" hidden>
+    <div id="directoryPrefs" hidden></div>
+    <div class="folderLine" hidden>
+      <strong>保存到</strong>
+      <div class="folderInput">
+        <button type="button" class="folderRoot" title="在 浏览器设置中查看或更改默认下载目录">浏览器下载目录</button>
+        <span aria-hidden="true">/</span>
+        <input type="text" id="subfolder" class="subfolder" aria-label="子文件夹" autocomplete="off" spellcheck="false" list="folderHints" placeholder="子文件夹（可留空）" title="选择或填写子文件夹，支持多层，例如 课程/第一章">
+        <button type="button" class="resetFolder" aria-label="清空子文件夹" title="直接存入 浏览器下载目录" hidden>×</button>
+      </div>
+    </div>
+    <div id="manualLocation" class="directoryRow" hidden><strong>保存到</strong><div class="directoryInput"><span data-icon="folder"></span><span id="manualLabel"></span><button type="button" id="manualChange">更改</button></div></div>
+    <p class="nameError" role="alert" hidden></p>
+  </div>
+  <div class="row between bar" id="mediaBar"><h1><span id="pageLabel">本页视频</span> <b id="count">0</b></h1><button hidden type="button" id="allMedia" data-icon="list">本页全部</button><span id="domain" class="muted ellipsis"></span></div>
+  <section id="platform" hidden aria-label="当前视频">
+    <div class="movieHead">
+      <div id="movieCover"><span id="coverFallback">正在读取封面</span><img id="movieImage" alt="当前视频封面" hidden><span id="movieTime" class="num" hidden></span></div>
+      <div class="movieInfo">
+        <div id="platformTitle"></div>
+        <div id="platformSite"></div>
+        <div id="movieMatch"><span data-icon="matched" hidden></span><span id="matchLabel">正在核对音画</span></div>
+      </div>
+    </div>
+    <div class="row between" id="videoProof" hidden><span id="videoCheck"></span><button id="switchSource" type="button" hidden>切换视频</button></div>
+    <div id="sourceOptions" hidden>
+      <p>网页标题与正在播放的视频不同，请选择要保存的内容。</p>
+      <button type="button" id="choosePlaying"></button>
+      <button type="button" id="chooseOriginal"></button>
+    </div>
+    <div id="fastLine" hidden>
+      <div class="row between qualityHeader"><div>选择画质 <span id="qualityCount"></span></div><span class="num muted" id="fastSize"></span></div>
+      <select id="fastQuality" aria-label="高速下载画质"></select>
+      <div id="qualityGrid" role="radiogroup" aria-label="选择画质"></div>
+    </div>
+    <div id="saveEditor" hidden></div>
+    <div id="fastSubmit" hidden>
+      <button class="primary" id="fastDownload" data-icon="save"><span id="fastAction">高速下载</span></button>
+      <div id="optionLine" class="row between">
+        <span id="methodHint" data-icon="automatic">自动选择下载方式</span>
+        <button type="button" id="moreOptions" aria-expanded="false" aria-controls="fastControls">更多选项<span data-icon="down"></span></button>
+      </div>
+      <div class="row between" id="fastControls" hidden>
+        <select id="fastTarget" aria-label="保存方式">
+          <option value="directory">指定文件夹保存</option><option value="chrome">浏览器自动保存</option>
+          <option value="ask">浏览器另存为</option><option value="picker">直接写入文件</option>
+        </select>
+        <span id="fastHint" role="status">直接保存，不进 浏览器下载记录</span>
+      </div>
+    </div>
+    <div id="watchLine" hidden>
+      <div class="row between"><span id="watchDuration" class="num"></span><button class="primary" id="watchDownload">下载当前视频</button></div>
+      <p>此方式会刷新视频页并从头静音加载。请保留原页和进度标签，保存后会尝试恢复播放位置。</p>
+    </div>
+    <div class="row between" id="platformOptions" hidden>
+      <select id="platformQuality" aria-label="视频画质"></select>
+      <span id="platformInfo" class="num muted"></span>
+      <button class="primary" id="platformDownload">下载 MP4</button>
+    </div>
+    <p id="platformStatus" role="status"></p>
+    <button type="button" id="platformRefresh" class="soft" hidden>重新解析</button>
+    <button type="button" class="primary" id="douyinOpen" hidden>从作品页获取画质</button>
+    <details id="mediaReport" hidden><summary>查看匹配情况</summary><p></p></details>
+    <div class="row"><button class="primary" id="platformEnable" hidden>连接本机助手</button>
+    <button class="soft" id="platformCapture" hidden>刷新并保存播放缓冲</button></div>
+  </section>
+  <div id="empty"><div data-icon="video"></div><h2 id="emptyTitle">正在查找视频…</h2><p id="help"></p></div>
+  <div id="items"></div>
+  <div id="preview" hidden>
+    <div class="row between"><span class="ellipsis" id="now"></span><button data-icon="close" id="close" aria-label="关闭预览"></button></div>
+    <video id="player" playsinline muted controls></video>
+    <p id="previewText" role="status"></p>
+  </div>
+</main>
+<section id="recent" hidden aria-label="最近完成">
+  <div class="row between"><h2>最近完成</h2><button type="button" id="seeAll">查看全部<span data-icon="arrow"></span></button></div>
+  <div id="recentItems"></div>
+</section>
+<section id="recordSection">
+  <button id="recordMode" aria-expanded="false" aria-controls="recording">
+    <i class="signal"></i>录制模式<span class="muted">缓冲录制与实时录制</span><span data-icon="arrow" class="row"></span>
+  </button>
+  <div id="recording" hidden>
+    <p>缓冲录制会刷新原网页。请先保存网页上的工作，播放时固定清晰度，避免快进。</p>
+    <button id="buffer" class="soft">刷新并录制缓冲</button>
+    <p>实时录制会记录正在播放的视频和声音。请先播放视频。</p>
+    <button id="record" class="outline">开始实时录制</button>
+  </div>
+</section>
+<footer class="row between"><span>更改保存位置只影响新任务</span><button type="button" class="chromeList" data-icon="source">浏览器下载记录</button></footer>
+<div id="toast" role="status" hidden></div>
+</body></html>

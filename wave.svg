@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 106" preserveAspectRatio="none" fill="none" stroke-width=".85">
+  <defs>
+    <linearGradient id="line" x1="0" x2="1" y1="0" y2="0.7"><stop stop-color="#405fff"/><stop offset=".77" stop-color="#5ecaff"/><stop offset="1" stop-color="#baffff"/></linearGradient>
+  </defs>
+  <g stroke="url(#line)">
+    <path opacity="0.21" d="M-15 50 C65 10 102 122 176 91 S270 -3 340 35"/>
+    <path opacity="0.23" d="M-15 54 C65 16 102 119 176 89.5 S270 0.6000000000000001 340 39"/>
+    <path opacity="0.26" d="M-15 58 C65 22 102 116 176 88 S270 4.2 340 43"/>
+    <path opacity="0.29" d="M-15 62 C65 28 102 113 176 86.5 S270 7.800000000000001 340 47"/>
+    <path opacity="0.31" d="M-15 66 C65 34 102 110 176 85 S270 11.4 340 51"/>
+    <path opacity="0.33" d="M-15 70 C65 40 102 107 176 83.5 S270 15 340 55"/>
+    <path opacity="0.36" d="M-15 74 C65 46 102 104 176 82 S270 18.6 340 59"/>
+    <path opacity="0.39" d="M-15 78 C65 52 102 101 176 80.5 S270 22.2 340 63"/>
+    <path opacity="0.41" d="M-15 82 C65 58 102 98 176 79 S270 25.8 340 67"/>
+    <path opacity="0.43" d="M-15 86 C65 64 102 95 176 77.5 S270 29.4 340 71"/>
+    <path opacity="0.46" d="M-15 90 C65 70 102 92 176 76 S270 33 340 75"/>
+    <path opacity="0.48" d="M-15 94 C65 76 102 89 176 74.5 S270 36.6 340 79"/>
+    <path opacity="0.51" d="M-15 98 C65 82 102 86 176 73 S270 40.2 340 83"/>
+    <path opacity="0.54" d="M-15 102 C65 88 102 83 176 71.5 S270 43.800000000000004 340 87"/>
+    <path opacity="0.56" d="M-15 106 C65 94 102 80 176 70 S270 47.4 340 91"/>
+    <path opacity="0.58" d="M-15 110 C65 100 102 77 176 68.5 S270 51 340 95"/>
+  </g>
+</svg>

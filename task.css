@@ -1,0 +1,75 @@
+:root{background:#eff3fa}
+body{margin:0 auto;padding:0 34px 40px;max-width:1120px}
+header{height:86px;border-bottom:1px solid #dce4f2}
+header button{font-size:13px}
+main{max-width:688px;margin:clamp(42px,10vh,112px) auto 0}
+.heading{color:#52647f;font-size:13px;gap:12px}
+#kind,#encryption{flex:none;background:#e6efff;padding:4px 10px;color:#164fc7;font-weight:600;border-radius:7px}
+#encryption{color:#275b7b;background:#e2eef6;font-size:12px}
+h1{font-size:clamp(24px,3.8vw,32px);font-weight:670;line-height:1.36;letter-spacing:-.02em;overflow-wrap:anywhere;margin:13px 0 5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#file{font-size:14px}
+.panel{margin-top:29px;box-shadow:0 12px 36px #19392e0a,0 2px 5px #19392e06;border:1px solid #dce4f2;background:white;border-radius:20px;overflow:hidden}
+#signal{background:#0b1731;color:white;padding:25px 30px 24px}
+.signal{background:#66e8ff;box-shadow:0 0 0 4px #71d1ab1f;margin:0 6px 0 4px;width:8px;height:8px}
+h2{font-size:18px;font-weight:580;letter-spacing:.01em}
+body[data-phase=paused] .signal{background:#ffd087}
+body[data-phase=failed] .signal{background:#ff9874}
+body[data-phase=failed] #message{color:var(--red)}
+#amount{font-size:20px;font-weight:550}
+progress{appearance:none;display:block;width:100%;height:7px;margin:24px 0 13px;border:0;border-radius:8px;overflow:hidden;background:#284570}
+progress::-webkit-progress-bar{background:#284570}
+progress::-webkit-progress-value{border-radius:8px;background:#66e8ff;transition:width .16s}
+progress:indeterminate{background:linear-gradient(100deg,transparent 26%,#66e8ff 41%,transparent 56%) 100% 0/240% 100%,#284570;animation:pulse 2.1s linear infinite}
+@keyframes pulse{to{background-position:-70% 0}}
+@media(prefers-reduced-motion:reduce){progress:indeterminate{animation:none}}
+.meta{color:#c5d8f5;font-size:13px;flex-wrap:wrap;column-gap:18px}
+#detail{flex:auto}
+#speed,#elapsed{white-space:nowrap}
+#speed{color:#82e5ff}
+body[data-phase=paused] progress:indeterminate{animation-play-state:paused}
+body[data-phase=failed] progress::-webkit-progress-value{background:#ff9874}
+#body{padding:24px 30px 28px}
+#options{gap:22px;flex-wrap:wrap;margin-bottom:19px}
+label{display:flex;align-items:center;gap:10px}
+select{padding:7px 10px;max-width:100%}
+#qualityBox{max-width:100%;white-space:nowrap}
+#message,#playError{font-size:14px;color:#4c6962;line-height:1.75;overflow-wrap:anywhere}
+#actions:has(button:not([hidden])){margin-top:21px;gap:10px;flex-wrap:wrap}
+#actions button,#save{min-height:42px;padding:9px 21px}
+#cancel{margin-left:auto;color:#6c7773}
+#cancel:hover{background:#fff3eb;color:#b44a2e}
+#result{margin-top:18px}
+.saveRow{gap:13px;flex-wrap:wrap}
+.saveRow label{flex:1;min-width:180px;gap:0;position:relative}
+#filename{width:100%;height:42px;padding-right:58px}
+#suffix{position:absolute;right:12px;background:white;color:var(--muted)}
+#save{flex:none}
+#parts{border-top:1px solid var(--line);margin-top:21px;color:var(--accent)}
+#parts a{color:inherit;display:block;margin:10px 0}
+#check{border-top:1px solid var(--line);margin-top:23px;padding-top:17px;font-size:13px;color:#46625a}
+summary{cursor:pointer;width:max-content}
+#preview{display:block;margin-top:16px;background:#14211d;max-height:380px;width:100%;border-radius:12px}
+#note{text-align:center;font-size:13px;color:var(--muted);margin-top:21px}
+dialog{max-width:400px;border:0;border-radius:18px;box-shadow:0 12px 70px #09272520;padding:26px;color:var(--ink)}
+dialog::backdrop{background:#05241f55}
+dialog p{margin:12px 0 22px;color:#536d65}
+dialog form{justify-content:flex-end}
+@media(max-width:550px){
+ body{padding:0 16px 40px} header{height:74px} .brand span{display:none}
+ main{margin-top:34px}#body,#signal{padding:20px}#amount{font-size:17px}
+ #signal>.row,.heading{flex-wrap:wrap}
+ #detail{flex-basis:100%}
+ #options{gap:12px}#actions button{padding:8px 12px}
+}
+
+body[data-phase=done] progress::-webkit-progress-value{transition:none}
+#parts .row{font-size:13px;padding:9px 0}
+#parts button{font-size:12px}
+#body input,#body select,#body button,#body .button{font-size:14px}
+
+:root{--ink:#122342;--muted:#52647f;--accent:#164fc7;--deep:#103897;--wash:#eff3fa;--line:#dce4f2}
+h1,.brand{font-family:"Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.025em}
+#amount{font-family:"SF Mono",Menlo,monospace}
+button.primary{background:#164fc7;color:white}
+button.primary:hover{background:#103897}
+#signal{background:linear-gradient(115deg,#0b1731,#193e89)}

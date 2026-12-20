@@ -1,0 +1,33 @@
+:root{
+  color-scheme:light; --ink:#113934;--muted:#627671;--line:#dfe9e6;--accent:#076958;--deep:#073f3b;
+  --wash:#eff7f4;--paper:#fff;--rec:#cb5634;--red:#b64020;
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--paper);font-synthesis:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,a.button{background:transparent;border:0;display:inline-flex;justify-content:center;align-items:center;gap:6px;
+  cursor:pointer;text-decoration:none;border-radius:9px;padding:7px 12px;font-weight:550;transition:background-color .15s,color .15s}
+button:hover{background:var(--wash);color:var(--accent)}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #31ab8b;outline-offset:2px}
+input,select{background:white;border:1px solid #cadcd6;border-radius:8px;padding:7px 10px;min-width:0}
+select{cursor:pointer}
+button.primary,.button.primary{background:var(--accent);color:white}
+button.primary:hover,.button.primary:hover{background:#024e40;color:white}
+button.soft{background:#e6f5ef;color:#056254}
+button.soft:hover{background:#d4eee4}
+button.outline{border:1px solid #ccdfd7}
+.row,.brand{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.brand{font-weight:680;letter-spacing:.02em;font-size:18px;gap:10px}
+.brand img{width:33px;height:33px}
+.brand span{font-size:12px;letter-spacing:0;color:var(--muted);font-weight:450}
+.ico{width:18px;height:18px;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.muted,small{color:var(--muted);font-size:12px}
+.ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{font-variant-numeric:tabular-nums}
+.signal{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rec)}
+button svg{pointer-events:none}

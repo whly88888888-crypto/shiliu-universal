@@ -1,0 +1,30 @@
+This extension uses the following distribution files and local bundles.
+They are bundled locally. No remote script is loaded at runtime.
+
+Mediabunny 1.66.8  (mediabunny.mjs)
+Source distribution including TypeScript sources
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz
+SHA-256 250b5175d647f969745d4eab351d39a3a0bd2039eac1c0444ebe87e4d301b2c2
+File in distribution  package/dist/bundles/mediabunny.min.mjs
+Project  https://github.com/Vanilagy/mediabunny
+MPL 2.0. See Mediabunny-LICENSE.txt.
+
+HLS.js 1.7.5  (hls.mjs)
+https://registry.npmjs.org/hls.js/-/hls.js-1.7.5.tgz
+SHA-256 abcddc768851c45d70afb3edade9b3e5a2307e2d8380232446b0d51073e1a14e
+File in distribution  package/dist/hls.min.mjs
+Project  https://github.com/video-dev/hls.js
+Apache License 2.0. See HLS-LICENSE.txt and Apache-2.0.txt.
+
+GoogleVideo 5.2.0 · https://github.com/LuanRT/googlevideo
+Copyright (c) 2024 LuanRT. MIT. See GoogleVideo-LICENSE.txt.
+Bundled locally as googlevideo.mjs with esbuild 0.25.12, including the wire
+format utilities of @bufbuild/protobuf 2.17.0 (https://github.com/bufbuild/protobuf-es).
+Copyright 2021-2026 Buf Technologies, Inc. and Copyright 2008 Google Inc.
+See Apache-2.0.txt and Protobuf-BSD.txt. Bundle inputs and exact npm integrity
+hashes are retained in vendor-src/googlevideo-5.2.0 of the source distribution.
+SHA-256 c281208be59771a294f74d4a4584338e8ffbb2593c52dd16c255ab61b266819e
+
+Lucide icons · https://lucide.dev/
+Local SVG path data in icons.js. ISC and original Feather MIT licenses
+are included in Lucide-LICENSE.txt. No icon service is contacted.

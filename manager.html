@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>下载管理 · 拾流</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="jobs.css">
+  <link rel="stylesheet" href="manager.css"><link rel="stylesheet" href="polish.css">
+  <script type="module" src="manager.js"></script>
+</head>
+<body class="manager">
+  <header>
+    <div class="row between heading">
+      <div class="brand"><img src="icons/48.png" alt="拾流"><h1>下载管理</h1></div>
+      <button id="clearEnded" data-icon="clear" title="只清除已完成、已取消和失败的记录，保留文件" disabled>清除已结束</button>
+    </div>
+    <div class="row between summary">
+      <span id="summary">暂无下载任务</span>
+      <strong class="num" id="speed" data-icon="save" hidden></strong>
+    </div>
+    <nav aria-label="按下载状态筛选">
+      <button data-filter="all" aria-pressed="true">全部 <b>0</b></button>
+      <button data-filter="active" aria-pressed="false">进行中 <b>0</b></button>
+      <button data-filter="queued" aria-pressed="false">等待中 <b>0</b></button>
+      <button data-filter="done" aria-pressed="false">已完成 <b>0</b></button>
+      <button data-filter="error" aria-pressed="false">失败 <b>0</b></button>
+      <button data-filter="cancelled" aria-pressed="false">已取消 <b>0</b></button>
+    </nav>
+  </header>
+  <div id="saveAlert" role="alert" hidden><span id="saveAlertText"></span><button type="button" id="dismissAlert" data-icon="close" aria-label="关闭提示"></button></div>
+  <main>
+    <section id="jobs" aria-label="任务列表"></section>
+    <section id="empty" hidden>
+      <div data-icon="save"></div>
+      <h2 id="emptyTitle">还没有下载任务</h2>
+      <p id="emptyHelp">在网页播放视频，点工具栏的「拾流」开始下载。</p>
+    </section>
+  </main>
+  <footer class="row between"><span id="sessionTip">关闭此窗口后，保持 浏览器运行即可。</span><button type="button" class="chromeList" data-icon="source">浏览器下载记录</button></footer>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
