@@ -1,32 +1,35 @@
 # 拾流 · 视频下载助手
 
-在网页播放器上选择视频画质和保存位置，随时查看下载进度。适用于电脑上的 Chrome 和 Edge。
+在视频画面上选择画质和保存位置。支持 MP4、HLS 分片视频和下载进度管理。
 
-**[下载拾流 2.2.0（ZIP）](https://github.com/whly88888888-crypto/shiliu-universal/archive/refs/heads/main.zip)**　·　[Windows 安装](#windows)　·　[Mac 安装](#mac)　·　[第一次下载](#first)　·　[文件夹是空的](#empty)
+**[下载拾流 2.2.0 安装包（ZIP）](https://github.com/whly88888888-crypto/shiliu-universal/releases/download/v2.2.0/shiliu-2.2.0.zip)**　·　[查看版本说明](https://github.com/whly88888888-crypto/shiliu-universal/releases/tag/v2.2.0)
 
-这个仓库是私有的。请用有访问权限的 GitHub 账号登录。也可以在[仓库首页](https://github.com/whly88888888-crypto/shiliu-universal)点绿色 **Code → Download ZIP**。已有完整插件文件夹的话，跳过下载和解压。
+[Windows 安装](#windows)　·　[Mac 安装](#mac)　·　[第一次下载](#first)　·　[文件夹显示为空](#empty)
 
 ## 安装时选哪个文件夹？
 
-**选打开后能直接看到 `manifest.json` 的那一层。** 文件夹名称可能不同，以下只列出几个文件。
+解压后，在浏览器里选择 **拾流插件** 文件夹。打开这一层，能直接看到 `manifest.json` 就选对了。
 
 ```text
-shiliu-universal-main/    ← 安装时选这个文件夹
-├── manifest.json         ← 用它确认选对了位置
+拾流插件/               ← 选这个文件夹
+├── manifest.json
 ├── icons/
 ├── vendor/
-├── popup.html
-└── worker.js
+└── 其他插件文件
 ```
 
-上方文件列表里的 `.js` 负责视频识别和下载，`.html`、`.css` 负责显示界面。保留整个文件夹即可，无需逐个下载、双击运行或挑选文件。安装后请勿移动、改名或删除这个文件夹。
+- **从上方下载安装包**　解压后保留整个「拾流插件」文件夹，无需单独打开里面的文件。
+- **从 Code → Download ZIP 下载**　先打开解压后的仓库文件夹，再选与 README.md 并列的「拾流插件」。
+- **下载时显示 404**　请先用有权访问本私有仓库的 GitHub 账号登录。
+
+安装前把「拾流插件」放到固定位置，安装后请勿移动、改名或删除。
 
 <a id="windows"></a>
 
 ## Windows 10 / 11 安装
 
 1. 按 **Win + E** 打开文件资源管理器，进入「下载」。右键点击下载的 ZIP，选「全部解压」或「全部提取」。
-2. 把完整的插件文件夹放在固定位置，例如「文档」里的「拾流」。打开它，确认能看到 `manifest.json`。如果只看到一个同名文件夹，再打开一层。
+2. 把「拾流插件」整个文件夹移到「文档」等固定位置。打开它，确认能看到 `manifest.json`。如果只看到一个同名文件夹，再打开一层。
 3. 在 Chrome 地址栏输入 `chrome://extensions`，用 Edge 就输入 `edge://extensions`，按回车。
 4. 打开「开发者模式」，点「加载已解压的扩展程序」或「加载解压缩的扩展」（Load unpacked）。
 5. 进入第 2 步确认过的文件夹，点 **选择文件夹**。扩展列表中出现 **拾流 · 视频下载助手 2.2.0** 并且开关已打开，就可以[下载第一个视频](#first)。
@@ -36,7 +39,7 @@ shiliu-universal-main/    ← 安装时选这个文件夹
 ## Mac 安装
 
 1. 在「访达」中打开「下载」，双击 ZIP 解压。如果已经出现解压后的文件夹，直接使用它。
-2. 把完整的插件文件夹移到「文稿」等固定位置。打开它，确认能直接看到 `manifest.json`。
+2. 把「拾流插件」整个文件夹移到「文稿」等固定位置。打开它，确认能直接看到 `manifest.json`。
 3. 打开 Chrome 或 Edge，按 **⌘ + L** 选中地址栏。Chrome 输入 `chrome://extensions`，Edge 输入 `edge://extensions`，按回车。
 4. 打开「开发者模式」，点「加载已解压的扩展程序」或「加载解压缩的扩展」（Load unpacked）。
 5. 选中第 2 步的文件夹，点 **选择** 或 **打开**。确认扩展列表里已启用 **拾流 · 视频下载助手 2.2.0**。
@@ -77,12 +80,12 @@ shiliu-universal-main/    ← 安装时选这个文件夹
 
 **怎么更新？**
 
-等下载和录制结束，备份旧文件夹。将新版文件夹放回原路径，保持原目录名，再到扩展管理页点「重新加载」并刷新视频页。Chrome 和 Edge 可以共用一份文件，需在两个浏览器中分别加载。
+等下载和录制结束，备份旧文件夹。把新版「拾流插件」文件夹里的全部内容放回原插件目录，保持原来的路径和目录名，再到扩展管理页点「重新加载」并刷新视频页。Chrome 和 Edge 可以共用一份文件，需在两个浏览器中分别加载。
 
 ---
 
 **兼容性**　已在 macOS 的 Chrome for Testing 上用本地样片验证。Windows 和 Edge 尚未实机验证。普通下载无需额外程序，本仓库不含可选本机助手。
 
-**权限与许可**　拾流需要访问网页和媒体请求以识别视频，并使用下载权限保存文件。仅保存你有权下载的内容。[第三方许可](vendor/NOTICE.txt)
+**权限与许可**　拾流需要访问网页和媒体请求以识别视频，并使用下载权限保存文件。仅保存你有权下载的内容。[第三方许可](拾流插件/vendor/NOTICE.txt)
 
 [Chrome 加载说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) · [Edge 加载说明](https://learn.microsoft.com/zh-cn/microsoft-edge/extensions/getting-started/extension-sideloading) · [微软保护历史记录说明](https://support.microsoft.com/en-us/windows/security/windows-security/protection-history-in-the-windows-security-app)
