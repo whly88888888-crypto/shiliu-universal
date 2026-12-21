@@ -22,7 +22,7 @@
 
 - **从上方下载安装包**　解压后保留整个「拾流插件」文件夹，无需单独打开里面的文件。
 - **从 Code → Download ZIP 下载**　先打开解压后的仓库文件夹，再选与 README.md 并列的「拾流插件」。
-- **下载时显示 404**　请先用有权访问本私有仓库的 GitHub 账号登录。
+- **无需登录 GitHub**　可以直接下载。如遇旧链接失效，请在[最新版本](https://github.com/whly88888888-crypto/shiliu-universal/releases/latest)的 Assets 中选择拾流安装包。
 
 安装前把「拾流插件」放到固定位置，安装后请勿移动、改名或删除。
 
